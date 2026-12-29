@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://thiagohenriquesantos.github.io/sitemap.xml
+Sitemap: https://portfolio.thiagocolman.com/sitemap.xml

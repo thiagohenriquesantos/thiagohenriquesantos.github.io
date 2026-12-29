@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 
 export default defineConfig({
-  site: 'https://thiagohenriquesantos.github.io',
+  site: 'https://portfolio.thiagocolman.com',
   base: '/',
   devToolbar: { enabled: false },
   integrations: [react()],

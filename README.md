@@ -43,9 +43,9 @@ Journal entries use the Astro Content Collections schema in `src/content.config.
 
 ## GitHub Pages
 
-The site uses the root path at `https://thiagohenriquesantos.github.io` and the repository's `.nvmrc` pin (`22.23.4`). Locally, run `nvm use` before `npm ci`, checks, or builds. The Pages workflow in `.github/workflows/pages.yml` runs linting, unit and browser tests, type checks, and a static build, then deploys the artifact on pushes to `main`. Manual runs are supported and the deploy job is gated to `main`.
+The canonical site origin is `https://portfolio.thiagocolman.com` with the root base path `/`. It remains hosted by the `thiagohenriquesantos.github.io` GitHub Pages repository. The repository's `.nvmrc` pins Node.js `22.23.4`; locally, run `nvm use` before `npm ci`, checks, or builds. The Pages workflow in `.github/workflows/pages.yml` runs linting, unit and browser tests, type checks, and a static build, then deploys the artifact on pushes to `main`. Manual runs are supported and the deploy job is gated to `main`.
 
-To enable Pages in GitHub, open **Settings → Pages**, choose **GitHub Actions** as the build and deployment source, and save. The workflow needs no `CNAME` file and does not require a custom domain. Keep the default `thiagohenriquesantos.github.io` host until a separate domain decision is approved.
+To enable Pages in GitHub, open **Settings → Pages** and choose **GitHub Actions** as the build and deployment source. The workflow publishes the static artifact and does not create a `CNAME` file; DNS and custom-domain binding are managed separately from this repository workflow.
 
 ## Profile details to confirm
 
@@ -55,4 +55,4 @@ The public résumé intentionally omits unverified information. To make it more 
 
 Resume content lives in `src/data/resume.ts` so the English and Portuguese pages stay in sync. It only includes verified work history, impact, skills, and selected projects. The Resume print control opens the browser’s print dialog, where the reader can select Print or Save as PDF. Contact links are in the localized Contact pages; an email link is omitted until a public address is configured.
 
-The production site is configured for the GitHub Pages user-site origin `https://thiagohenriquesantos.github.io` with the root base path `/`.
+Astro's production site origin is `https://portfolio.thiagocolman.com` with the root base path `/`.
