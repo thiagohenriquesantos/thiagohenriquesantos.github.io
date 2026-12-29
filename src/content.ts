@@ -24,7 +24,7 @@ export const copy = {
     skillsTitle: 'Technical toolkit', technicalRangeTitle: 'Technical range', expertiseEyebrow: 'ENGINEERING DISCIPLINES', engineeringScope: 'Technical scope', footer: 'Personal engineering portfolio.',
     technicalGroups: [
       ['Frontend · strongest experience', 'React · TypeScript · JavaScript'],
-      ['Backend', 'Ruby on Rails · Sinatra · PHP · CodeIgniter · Node.js'],
+      ['Backend', 'Ruby on Rails · Sinatra · PHP · CodeIgniter · Node.js · Python'],
       ['Mobile', 'Swift · SwiftUI'],
       ['Data', 'PostgreSQL · Elasticsearch'],
       ['Architecture', 'Microfrontends · REST APIs · System design · Legacy system integration'],
@@ -56,7 +56,7 @@ export const copy = {
     skillsTitle: 'Ferramentas técnicas', technicalRangeTitle: 'Amplitude técnica', expertiseEyebrow: 'DISCIPLINAS DE ENGENHARIA', engineeringScope: 'Escopo técnico', footer: 'Portfólio pessoal de engenharia.',
     technicalGroups: [
       ['Frontend · maior experiência', 'React · TypeScript · JavaScript'],
-      ['Backend', 'Ruby on Rails · Sinatra · PHP · CodeIgniter · Node.js'],
+      ['Backend', 'Ruby on Rails · Sinatra · PHP · CodeIgniter · Node.js · Python'],
       ['Mobile', 'Swift · SwiftUI'],
       ['Dados', 'PostgreSQL · Elasticsearch'],
       ['Arquitetura', 'Microfrontends · APIs REST · System design · Integração com sistemas legados'],

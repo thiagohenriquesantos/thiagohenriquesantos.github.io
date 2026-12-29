@@ -12,7 +12,7 @@ export const resumeCopy = {
     selected: 'Selected projects', projectEscala: 'Native iOS application built with Swift, SwiftUI, and SwiftData.', projectLab: 'Reusable design-system components and Storybook project built with React and TypeScript.',
     categories: [
       ['Frontend · strongest experience', 'React · TypeScript · JavaScript'],
-      ['Backend', 'Ruby on Rails · Sinatra · PHP · CodeIgniter · Node.js'],
+      ['Backend', 'Ruby on Rails · Sinatra · PHP · CodeIgniter · Node.js · Python'],
       ['Mobile', 'Swift · SwiftUI'],
       ['Data', 'PostgreSQL · Elasticsearch · Oracle Database'],
       ['Architecture', 'Microfrontends · REST APIs · System design · Legacy system integration'],
@@ -30,7 +30,7 @@ export const resumeCopy = {
     selected: 'Projetos selecionados', projectEscala: 'Aplicativo iOS nativo desenvolvido com Swift, SwiftUI e SwiftData.', projectLab: 'Componentes reutilizáveis de design system e projeto Storybook desenvolvidos com React e TypeScript.',
     categories: [
       ['Frontend · maior experiência', 'React · TypeScript · JavaScript'],
-      ['Backend', 'Ruby on Rails · Sinatra · PHP · CodeIgniter · Node.js'],
+      ['Backend', 'Ruby on Rails · Sinatra · PHP · CodeIgniter · Node.js · Python'],
       ['Mobile', 'Swift · SwiftUI'],
       ['Dados', 'PostgreSQL · Elasticsearch · Oracle Database'],
       ['Arquitetura', 'Microfrontends · APIs REST · System design · Integração com sistemas legados'],

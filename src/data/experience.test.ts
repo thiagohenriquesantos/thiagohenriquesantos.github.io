@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { educationAndLanguages, experienceEntries } from './experience';
+import { resumeCopy } from './resume';
+import { copy } from '../content';
 
 describe('professional experience data', () => {
   it('contains the five verified roles in reverse chronological order in both locales', () => {
@@ -25,5 +27,14 @@ describe('professional experience data', () => {
     ]);
     expect(educationAndLanguages.en.languages).toEqual([['Portuguese', 'Native'], ['English', 'Advanced']]);
     expect(educationAndLanguages.pt.languages).toEqual([['Português', 'Nativo'], ['Inglês', 'Avançado']]);
+  });
+
+  it('lists Python with the other backend technologies in both portfolio languages', () => {
+    for (const locale of ['en', 'pt'] as const) {
+      const backendProfile = copy[locale].technicalGroups.find(([group]) => group === 'Backend')?.[1];
+      const backendResume = resumeCopy[locale].categories.find(([group]) => group === 'Backend')?.[1];
+      expect(backendProfile).toContain('Python');
+      expect(backendResume).toContain('Python');
+    }
   });
 });
