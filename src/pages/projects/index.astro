@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro'; import ProjectCard from '../../components/ProjectCard.astro'; import { copy, secondaryProjects } from '../../content'; const t = copy.en;
+---
+<SiteLayout locale="en" title="Projects" description="Selected software projects by Full Stack Software Engineer Thiago Colman, including Escala and Lab DS, plus a source-based repository catalog.">
+  <section class="page-intro section-wrap"><p class="eyebrow">PROJECTS / 03</p><h1>Selected<br /><em>projects.</em></h1><p class="page-lede">{t.projectsIntro}</p></section>
+  <section class="section-wrap projects-list"><ProjectCard locale="en" /></section>
+  <section class="section-wrap repository-catalog"><div><p class="eyebrow">REPOSITORY CATALOG</p><h2>{t.catalogTitle}</h2><p>{t.catalogNote}</p></div><ProjectCard locale="en" items={secondaryProjects} compact /></section>
+</SiteLayout>

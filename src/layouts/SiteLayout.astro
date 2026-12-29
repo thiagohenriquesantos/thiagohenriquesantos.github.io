@@ -1,0 +1,57 @@
+---
+import Header from '../components/Header.astro';
+import '../styles/global.css';
+import type { Locale } from '../content';
+import { copy } from '../content';
+const { locale, title, description, type = 'website', publishedAt, image } = Astro.props as { locale: Locale; title: string; description: string; type?: 'website' | 'article'; publishedAt?: Date; image?: string };
+const t = copy[locale];
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const alternatePath = locale === 'en' ? `/pt${Astro.url.pathname === '/' ? '/' : Astro.url.pathname}` : Astro.url.pathname.replace(/^\/pt/, '') || '/';
+const englishUrl = new URL(locale === 'en' ? Astro.url.pathname : alternatePath, Astro.site);
+const portugueseUrl = new URL(locale === 'pt' ? Astro.url.pathname : alternatePath, Astro.site);
+const socialImage = image ? new URL(image, Astro.site) : undefined;
+const structuredData = type === 'article'
+  ? { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, inLanguage: locale === 'pt' ? 'pt-BR' : 'en', mainEntityOfPage: canonical.toString(), datePublished: publishedAt?.toISOString(), author: { '@type': 'Person', name: 'Thiago Colman', url: Astro.site?.toString() } }
+  : { '@context': 'https://schema.org', '@type': 'Person', name: 'Thiago Colman', url: Astro.site?.toString(), jobTitle: locale === 'pt' ? 'Engenheiro de Software Full Stack' : 'Full Stack Software Engineer', sameAs: ['https://github.com/thiagohenriquesantos', 'https://www.linkedin.com/in/thiagocolman/'] };
+---
+<!doctype html>
+<html lang={locale === 'pt' ? 'pt-BR' : 'en'}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title} — Thiago Colman</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={englishUrl} />
+    <link rel="alternate" hreflang="pt-BR" href={portugueseUrl} />
+    <link rel="alternate" hreflang="x-default" href={englishUrl} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={`${title} — Thiago Colman`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Thiago Colman" />
+    <meta property="og:locale" content={locale === 'pt' ? 'pt_BR' : 'en_US'} />
+    {socialImage && <meta property="og:image" content={socialImage} />}
+    <meta name="twitter:card" content={socialImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={`${title} — Thiago Colman`} />
+    <meta name="twitter:description" content={description} />
+    {socialImage && <meta name="twitter:image" content={socialImage} />}
+    {type === 'article' && publishedAt && <meta property="article:published_time" content={publishedAt.toISOString()} />}
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')} />
+    <meta name="theme-color" content="#f5f4ef" />
+    <script is:inline>try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; document.querySelector('meta[name=theme-color]')?.setAttribute('content', t === 'dark' ? '#171a18' : '#f5f4ef'); } catch { /* Use the default theme when storage is disabled. */ }</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{locale === 'en' ? 'Skip to content' : 'Pular para o conteúdo'}</a>
+    <div class="site-shell">
+      <Header locale={locale} pathname={Astro.url.pathname} />
+      <main id="main"><slot /></main>
+      <footer class="site-footer">
+        <span>© {new Date().getFullYear()} Thiago Colman</span>
+        <span>{t.footer}</span>
+        <a href="https://github.com/thiagohenriquesantos" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </footer>
+    </div>
+  </body>
+</html>

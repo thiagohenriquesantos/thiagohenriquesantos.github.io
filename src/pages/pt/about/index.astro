@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro'; import TechnicalExpertise from '../../../components/TechnicalExpertise.astro'; import { copy } from '../../../content'; const t = copy.pt;
+---
+<SiteLayout locale="pt" title="Sobre" description="Conheça Thiago Colman: Engenheiro de Software Full Stack com forte experiência em React e TypeScript e experiência com Rails, Sinatra, PHP, CodeIgniter e Node.js.">
+  <section class="page-intro section-wrap"><p class="eyebrow">SOBRE / 01</p><h1>{t.aboutIntro}</h1><p class="page-lede">{t.aboutBody}</p></section>
+  <section class="section-wrap prose-grid"><p class="eyebrow">01 — ABORDAGEM</p><div><h2>{t.philosophyTitle}</h2><p>{t.philosophyBody}</p><h2>{t.interestsTitle}</h2><p>{t.interests}</p></div></section>
+  <section class="section-wrap about-expertise"><p class="eyebrow">02 — {t.expertiseEyebrow}</p><h2>{t.technicalRangeTitle}</h2><TechnicalExpertise locale="pt" /></section>
+</SiteLayout>

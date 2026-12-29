@@ -1,0 +1,25 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import type { Locale } from '../content';
+import { copy } from '../content';
+const { locale, pathname } = Astro.props as { locale: Locale; pathname: string };
+const t = copy[locale];
+const alternate = locale === 'en' ? (pathname === '/' ? '/pt/' : `/pt${pathname}`) : pathname.replace(/^\/pt/, '') || '/';
+---
+<header class="site-header">
+  <a class="wordmark" href={t.home} aria-label={locale === 'en' ? 'Thiago Colman, home' : 'Thiago Colman, início'}>TC<span>.</span></a>
+  <nav class="primary-nav" aria-label={locale === 'en' ? 'Main navigation' : 'Navegação principal'}>
+    {t.nav.map(([label, href]) => <a href={href} aria-current={pathname === href ? 'page' : undefined}>{label}</a>)}
+  </nav>
+  <details class="mobile-menu">
+    <summary aria-label={locale === 'en' ? 'Open navigation' : 'Abrir navegação'}><span class="menu-glyph" aria-hidden="true">☰</span></summary>
+    <nav class="mobile-menu-panel" aria-label={locale === 'en' ? 'Main navigation' : 'Navegação principal'}>
+      {t.nav.map(([label, href]) => <a href={href} aria-current={pathname === href ? 'page' : undefined}>{label}</a>)}
+    </nav>
+  </details>
+  <div class="header-actions">
+    <a class="language-link" href={alternate} lang={locale === 'en' ? 'pt-BR' : 'en'} aria-label={locale === 'en' ? 'Mudar para português' : 'Switch to English'}>{locale === 'en' ? 'PT' : 'EN'}</a>
+    <ThemeToggle locale={locale} />
+    <a class="header-contact" href="https://github.com/thiagohenriquesantos" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+</header>

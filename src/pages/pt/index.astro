@@ -1,0 +1,20 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import TechnicalExpertise from '../../components/TechnicalExpertise.astro';
+import { copy } from '../../content';
+const t = copy.pt;
+---
+<SiteLayout locale="pt" title="Engenheiro de Software Full Stack" description="Thiago Colman transforma problemas complexos em produtos que geram valor real com engenharia Full Stack, React, TypeScript, fluxos com IA, comunicação e responsabilidade técnica.">
+  <section class="hero section-wrap">
+    <p class="eyebrow"><span class="availability-dot"></span>{t.availability}</p>
+    <h1>{t.heroLead}<br /><em>{t.heroAccent}</em></h1>
+    <div class="hero-bottom"><p class="hero-intro">{t.intro}</p><a class="text-link" href="/pt/about/">Mais sobre mim <span>↗</span></a></div>
+    <div class="hero-index"><span>{t.brandLine}</span><span>FULL STACK · ENGENHARIA DE PRODUTO</span></div>
+  </section>
+  <section class="impact-band" aria-labelledby="impact-title"><div class="section-wrap impact-inner"><span class="eyebrow" id="impact-title">{t.impactLabel}</span><div><h2>{t.impact}</h2><p>{t.impactDetail}</p></div><span class="impact-mark" aria-hidden="true">↗</span></div></section>
+  <section class="section-wrap content-section"><div class="section-heading"><div><p class="eyebrow">01 — TRABALHOS SELECIONADOS</p><h2>{t.selected}</h2></div><a class="text-link" href="/pt/projects/">{t.viewProjects} <span>↗</span></a></div><ProjectCard locale="pt" compact /></section>
+  <section class="section-wrap two-column-section"><div><p class="eyebrow">02 — {t.currently}</p><h2>{t.role}</h2></div><div class="focus-copy"><p class="eyebrow">{t.focus}</p><p>{t.focusBody}</p><a class="text-link" href="/pt/experience/">Ver experiência <span>↗</span></a></div></section>
+  <section class="section-wrap positioning-section"><div class="section-heading"><div><p class="eyebrow">03 — ENGENHARIA COM FOCO EM PRODUTO</p><h2>{t.pillarsTitle}</h2></div></div><div class="positioning-grid"><article><p class="eyebrow">01</p><h3>{t.engineeringPillar}</h3><p>{t.engineeringDetail}</p></article><article><p class="eyebrow">02</p><h3>{t.aiPillar}</h3><p>{t.aiDetail}</p></article><article><p class="eyebrow">03</p><h3>{t.communicationPillar}</h3><p>{t.communicationDetail}</p></article><article><p class="eyebrow">04</p><h3>{t.ownershipPillar}</h3><p>{t.ownershipDetail}</p></article></div></section>
+  <section class="section-wrap skills-section"><div><p class="eyebrow">04 — {t.skillsTitle}</p><h2>{t.technicalRangeTitle}<br /><em>em várias disciplinas.</em></h2></div><TechnicalExpertise locale="pt" /></section>
+</SiteLayout>

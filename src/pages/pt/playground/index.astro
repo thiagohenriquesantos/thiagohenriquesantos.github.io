@@ -1,0 +1,16 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import ArchitectureVisualizer from '../../../components/ArchitectureVisualizer';
+import { copy } from '../../../content';
+const t = copy.pt;
+---
+<SiteLayout locale="pt" title="Laboratório de Engenharia" description="Explore cenários de monólito, monólito modular e microsserviços com um visualizador interativo de arquitetura por Thiago Colman.">
+  <section class="page-intro playground-intro section-wrap">
+    <p class="eyebrow">LABORATÓRIO / 04</p>
+    <h1>Arquitetura<br /><em>em contexto.</em></h1>
+    <p class="page-lede">{t.playgroundIntro}</p>
+  </section>
+  <section class="section-wrap">
+    <ArchitectureVisualizer locale="pt" client:load />
+  </section>
+</SiteLayout>

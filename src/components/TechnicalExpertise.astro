@@ -1,0 +1,14 @@
+---
+import type { Locale } from '../content';
+import { copy } from '../content';
+const { locale } = Astro.props as { locale: Locale };
+const t = copy[locale];
+---
+<dl class="expertise-grid" aria-label={t.technicalRangeTitle}>
+  {t.technicalGroups.map(([discipline, technologies]) => (
+    <div class="expertise-item">
+      <dt>{discipline}</dt>
+      <dd>{technologies}</dd>
+    </div>
+  ))}
+</dl>

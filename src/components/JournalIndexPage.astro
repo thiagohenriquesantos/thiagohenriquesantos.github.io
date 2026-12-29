@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import type { Locale } from '../content';
+import { isPublicArticle, estimateReadingMinutes, formatPublicationDate } from '../lib/journal';
+
+const { locale } = Astro.props as { locale: Locale };
+const articles = (await getCollection('journal', (entry) => entry.data.locale === locale && isPublicArticle(entry.data)))
+  .sort((a, b) => b.data.publishedAt!.getTime() - a.data.publishedAt!.getTime());
+const t = locale === 'en'
+  ? { title: 'Engineering Journal', description: 'Notes on software architecture, backend engineering, and building useful software.', eyebrow: 'JOURNAL / 05', heading: 'Engineering journal.', intro: 'Technical writing on architecture, backend systems, and the decisions behind useful software.', empty: 'No articles are published yet. A draft is in preparation and will appear here after review.', read: 'min read', back: 'Journal' }
+  : { title: 'Diário de Engenharia', description: 'Textos sobre arquitetura de software, engenharia backend e criação de software útil.', eyebrow: 'DIÁRIO / 05', heading: 'Diário de engenharia.', intro: 'Textos técnicos sobre arquitetura, sistemas backend e decisões por trás de software útil.', empty: 'Ainda não há artigos publicados. Um rascunho está em preparação e aparecerá aqui após revisão.', read: 'min de leitura', back: 'Diário' };
+---
+<SiteLayout locale={locale} title={t.title} description={t.description}>
+  <section class="page-intro section-wrap editorial-intro">
+    <p class="eyebrow">{t.eyebrow}</p><h1>{t.heading}</h1><p class="page-lede">{t.intro}</p>
+  </section>
+  <section class="journal-list section-wrap" aria-label={t.title}>
+    {articles.length ? <ol>{articles.map((article) => <li class="journal-card">
+      <div class="journal-card-meta"><span>{article.data.category}</span><time datetime={article.data.publishedAt!.toISOString()}>{formatPublicationDate(article.data.publishedAt!, locale)}</time><span>{estimateReadingMinutes(article.body)} {t.read}</span></div>
+      <h2><a href={`${locale === 'pt' ? '/pt' : ''}/journal/${article.data.routeSlug}/`}>{article.data.title}</a></h2>
+      <p>{article.data.description}</p>
+      <ul class="tag-list" aria-label={locale === 'en' ? 'Tags' : 'Etiquetas'}>{article.data.tags.map((tag) => <li>{tag}</li>)}</ul>
+    </li>)}</ol> : <div class="journal-empty"><p class="eyebrow">{locale === 'en' ? 'COMING AFTER REVIEW' : 'APÓS REVISÃO'}</p><p>{t.empty}</p></div>}
+  </section>
+</SiteLayout>

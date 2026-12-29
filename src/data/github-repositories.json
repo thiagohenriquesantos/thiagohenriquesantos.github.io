@@ -1,0 +1,19 @@
+{
+  "repositories": [
+    {
+      "slug": "escala",
+      "htmlUrl": "https://github.com/thiagohenriquesantos/escala",
+      "language": "Swift"
+    },
+    {
+      "slug": "lab-ds",
+      "htmlUrl": "https://github.com/thiagohenriquesantos/lab-ds",
+      "language": "TypeScript"
+    },
+    {
+      "slug": "api_tinder",
+      "htmlUrl": "https://github.com/thiagohenriquesantos/api_tinder",
+      "language": "Ruby"
+    }
+  ]
+}

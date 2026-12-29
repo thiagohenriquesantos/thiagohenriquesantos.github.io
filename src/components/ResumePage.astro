@@ -1,0 +1,28 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { resumeCopy, type ResumeLocale } from '../data/resume';
+const { locale } = Astro.props as { locale: ResumeLocale };
+const t = resumeCopy[locale];
+---
+<SiteLayout locale={locale} title={t.title} description={t.description}>
+  <article class="resume-page section-wrap">
+    <header class="resume-header">
+      <div><p class="eyebrow">{t.eyebrow}</p><h1>{t.name}</h1><p class="resume-role">{t.role}</p></div>
+      <button class="resume-print" type="button" data-print>{t.print}<span aria-hidden="true"> ↗</span></button>
+    </header>
+    <section class="resume-section"><h2>{t.summaryLabel}</h2><p class="resume-summary">{t.summary}</p></section>
+    <section class="resume-section"><h2>{t.skills}</h2><dl class="resume-skills">{t.categories.map(([category, skills]) => <div><dt>{category}</dt><dd>{skills}</dd></div>)}</dl></section>
+    <section class="resume-section"><h2>{t.experience}</h2>
+      <div class="resume-experience"><div class="resume-experience-meta"><h3>{t.position}</h3><p>{t.company}</p><time>{t.current}</time></div>
+        <div class="resume-experience-body"><p>{t.roleDetails}</p><h4>{t.impact}</h4><p>{t.impactDetails}</p></div>
+      </div>
+    </section>
+    <section class="resume-section"><h2>{t.selected}</h2><ul class="resume-projects">
+      <li><a href="https://github.com/thiagohenriquesantos/escala" target="_blank" rel="noreferrer">Escala <span aria-hidden="true">↗</span></a><p>{t.projectEscala}</p></li>
+      <li><a href="https://github.com/thiagohenriquesantos/lab-ds" target="_blank" rel="noreferrer">Lab DS <span aria-hidden="true">↗</span></a><p>{t.projectLab}</p></li>
+    </ul></section>
+  </article>
+</SiteLayout>
+<script>
+  document.querySelector<HTMLButtonElement>('[data-print]')?.addEventListener('click', () => window.print());
+</script>

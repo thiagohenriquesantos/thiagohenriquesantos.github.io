@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro'; import TechnicalExpertise from '../../components/TechnicalExpertise.astro'; import { copy } from '../../content'; const t = copy.en;
+---
+<SiteLayout locale="en" title="Experience" description="Full Stack experience across React, TypeScript, Rails, Sinatra, PHP, CodeIgniter, and Node.js, with one verified advisor onboarding contribution.">
+  <section class="page-intro section-wrap"><p class="eyebrow">EXPERIENCE / 02</p><h1>{t.experienceTitle}<br /><em>with impact in mind.</em></h1><p class="page-lede">{t.experienceIntro}</p></section>
+  <section class="section-wrap timeline"><article class="timeline-entry"><div class="timeline-date">{t.xpDate}</div><div><h2>{t.xpRole}</h2><p class="company">{t.xpCompany}</p><p>{t.xpBody}</p><div class="achievement-box"><span class="eyebrow">{t.achievement}</span><p>{t.achievementBody}</p></div></div></article></section>
+  <section class="section-wrap experience-expertise"><p class="eyebrow">01 — {t.engineeringScope}</p><h2>{t.technicalRangeTitle}</h2><TechnicalExpertise locale="en" /></section>
+</SiteLayout>

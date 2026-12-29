@@ -1,0 +1,24 @@
+---
+import type { Locale } from '../content';
+const { locale } = Astro.props as { locale: Locale };
+---
+<button class="theme-toggle" type="button" aria-label={locale === 'en' ? 'Toggle color theme' : 'Alternar tema de cores'} title={locale === 'en' ? 'Toggle theme' : 'Alternar tema'}>
+  <span aria-hidden="true" class="theme-icon">◐</span>
+</button>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
+  const root = document.documentElement;
+  try {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'dark' || saved === 'light') root.dataset.theme = saved;
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', root.dataset.theme === 'dark' ? '#171a18' : '#f5f4ef');
+  } catch { /* Keep the page usable when storage is disabled. */ }
+  button?.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  button?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    button.setAttribute('aria-pressed', String(next === 'dark'));
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', next === 'dark' ? '#171a18' : '#f5f4ef');
+    try { localStorage.setItem('theme', next); } catch { /* Theme still changes for this page view. */ }
+  });
+</script>

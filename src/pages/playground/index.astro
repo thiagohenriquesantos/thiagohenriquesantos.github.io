@@ -1,0 +1,16 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ArchitectureVisualizer from '../../components/ArchitectureVisualizer';
+import { copy } from '../../content';
+const t = copy.en;
+---
+<SiteLayout locale="en" title="Engineering Playground" description="Explore monolith, modular monolith, and microservices scenarios with an interactive architecture visualizer by Thiago Colman.">
+  <section class="page-intro playground-intro section-wrap">
+    <p class="eyebrow">PLAYGROUND / 04</p>
+    <h1>Architecture<br /><em>in context.</em></h1>
+    <p class="page-lede">{t.playgroundIntro}</p>
+  </section>
+  <section class="section-wrap">
+    <ArchitectureVisualizer locale="en" client:load />
+  </section>
+</SiteLayout>

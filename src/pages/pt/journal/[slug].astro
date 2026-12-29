@@ -1,0 +1,11 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import JournalArticlePage from '../../../components/JournalArticlePage.astro';
+import { isPublicArticle } from '../../../lib/journal';
+export async function getStaticPaths() {
+  const entries = await getCollection('journal', (entry) => entry.data.locale === 'pt' && isPublicArticle(entry.data));
+  return entries.map((article) => ({ params: { slug: article.data.routeSlug }, props: { article } }));
+}
+const { article } = Astro.props as { article: CollectionEntry<'journal'> };
+---
+<JournalArticlePage locale="pt" article={article} />
