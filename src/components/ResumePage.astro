@@ -1,8 +1,11 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { resumeCopy, type ResumeLocale } from '../data/resume';
+import { resumeCopy, type ResumeLocale, educationAndLanguages } from '../data/resume';
+import { experienceEntries } from '../data/experience';
 const { locale } = Astro.props as { locale: ResumeLocale };
 const t = resumeCopy[locale];
+const resumeExperience = experienceEntries[locale];
+const credentials = educationAndLanguages[locale];
 ---
 <SiteLayout locale={locale} title={t.title} description={t.description}>
   <article class="resume-page section-wrap">
@@ -13,10 +16,22 @@ const t = resumeCopy[locale];
     <section class="resume-section"><h2>{t.summaryLabel}</h2><p class="resume-summary">{t.summary}</p></section>
     <section class="resume-section"><h2>{t.skills}</h2><dl class="resume-skills">{t.categories.map(([category, skills]) => <div><dt>{category}</dt><dd>{skills}</dd></div>)}</dl></section>
     <section class="resume-section"><h2>{t.experience}</h2>
-      <div class="resume-experience"><div class="resume-experience-meta"><h3>{t.position}</h3><p>{t.company}</p><time>{t.current}</time></div>
-        <div class="resume-experience-body"><p>{t.roleDetails}</p><h4>{t.impact}</h4><p>{t.impactDetails}</p></div>
-      </div>
+      <ol class="resume-experience-list">
+        {resumeExperience.map((entry) => {
+          const [periodStart, periodEnd] = entry.period.split(' – ');
+          return <li class="resume-experience">
+          <div class="resume-experience-meta"><h3>{entry.company}</h3><p>{entry.role}</p><span class="resume-period"><time datetime={entry.startDate}>{periodStart}</time>{periodEnd && <> – {entry.endDate ? <time datetime={entry.endDate}>{periodEnd}</time> : periodEnd}</>}</span>{entry.location && <p>{entry.location}</p>}</div>
+          <div class="resume-experience-body"><p>{entry.resumeSummary}</p></div>
+        </li>;
+        })}
+      </ol>
     </section>
+    <section class="resume-section"><h2>{t.education}</h2><ul class="resume-credentials">
+      {credentials.education.map((item) => <li><strong>{item.institution}</strong><span>{item.qualification} · {item.year}</span></li>)}
+    </ul></section>
+    <section class="resume-section"><h2>{t.languages}</h2><ul class="resume-languages">
+      {credentials.languages.map(([language, proficiency]) => <li><strong>{language}</strong><span>{proficiency}</span></li>)}
+    </ul></section>
     <section class="resume-section"><h2>{t.selected}</h2><ul class="resume-projects">
       <li><a href="https://github.com/thiagohenriquesantos/escala" target="_blank" rel="noreferrer">Escala <span aria-hidden="true">↗</span></a><p>{t.projectEscala}</p></li>
       <li><a href="https://github.com/thiagohenriquesantos/lab-ds" target="_blank" rel="noreferrer">Lab DS <span aria-hidden="true">↗</span></a><p>{t.projectLab}</p></li>

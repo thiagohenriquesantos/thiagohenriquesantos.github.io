@@ -12,7 +12,7 @@ const portugueseUrl = new URL(locale === 'pt' ? Astro.url.pathname : alternatePa
 const socialImage = image ? new URL(image, Astro.site) : undefined;
 const structuredData = type === 'article'
   ? { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, inLanguage: locale === 'pt' ? 'pt-BR' : 'en', mainEntityOfPage: canonical.toString(), datePublished: publishedAt?.toISOString(), author: { '@type': 'Person', name: 'Thiago Colman', url: Astro.site?.toString() } }
-  : { '@context': 'https://schema.org', '@type': 'Person', name: 'Thiago Colman', url: Astro.site?.toString(), jobTitle: locale === 'pt' ? 'Engenheiro de Software Full Stack' : 'Full Stack Software Engineer', sameAs: ['https://github.com/thiagohenriquesantos', 'https://www.linkedin.com/in/thiagocolman/'] };
+  : { '@context': 'https://schema.org', '@type': 'Person', name: 'Thiago Colman', description, url: Astro.site?.toString(), jobTitle: locale === 'pt' ? 'Engenheiro de Software Full Stack' : 'Full Stack Software Engineer', sameAs: ['https://github.com/thiagohenriquesantos', 'https://www.linkedin.com/in/thiagocolman/'] };
 ---
 <!doctype html>
 <html lang={locale === 'pt' ? 'pt-BR' : 'en'}>

@@ -75,6 +75,32 @@ test('resume print button calls the browser print function', async ({ page }) =>
   await expect(page.locator('html')).toHaveAttribute('data-print-called', 'true');
 });
 
+test('bilingual experience timelines show five companies and resumes include education and languages', async ({ page }) => {
+  for (const [route, companies] of [
+    ['/experience/', ['XP Inc.', 'D4Sign', 'Vindi', 'Banco Original', 'Integral Trust']],
+    ['/pt/experience/', ['XP Inc.', 'D4Sign', 'Vindi', 'Banco Original', 'Integral Trust']],
+  ] as const) {
+    await page.goto(route);
+    const timeline = page.getByRole('list', { name: route.startsWith('/pt') ? 'Experiência profissional' : 'Professional experience' });
+    await expect(timeline.locator(':scope > .timeline-entry')).toHaveCount(5);
+    for (const company of companies) await expect(timeline).toContainText(company);
+    await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', /7\+ years|mais de 7 anos/);
+    await expect.poll(async () => page.locator('script[type="application/ld+json"]').textContent()).toMatch(/7\+ years|mais de 7 anos/);
+  }
+
+  for (const [route, educationLabel, languagesLabel] of [
+    ['/resume/', 'Education', 'Languages'],
+    ['/pt/resume/', 'Formação', 'Idiomas'],
+  ] as const) {
+    await page.goto(route);
+    await expect(page.getByRole('heading', { name: educationLabel })).toBeVisible();
+    await expect(page.getByRole('heading', { name: languagesLabel })).toBeVisible();
+    const text = await page.locator('body').innerText();
+    expect(text).not.toContain('thiagocolmandev@gmail.com');
+    expect(text).not.toContain('+55 (11) 98821 9640');
+  }
+});
+
 test('journal drafts stay out of listings and article routes', async ({ page, request }) => {
   await page.goto('/journal/');
   await expect(page.getByText('Monolith vs. Modular Monolith vs. Microservices: Understanding the Trade-offs')).toHaveCount(0);

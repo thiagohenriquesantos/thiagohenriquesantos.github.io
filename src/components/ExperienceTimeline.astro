@@ -1,0 +1,31 @@
+---
+import { experienceEntries, type ExperienceLocale } from '../data/experience';
+const { locale } = Astro.props as { locale: ExperienceLocale };
+const entries = experienceEntries[locale];
+const labels = locale === 'en'
+  ? { work: 'Professional experience', location: 'Location', contributions: 'Selected contributions', technologies: 'Technologies', impact: 'Impact' }
+  : { work: 'Experiência profissional', location: 'Localização', contributions: 'Contribuições selecionadas', technologies: 'Tecnologias', impact: 'Impacto' };
+---
+<ol class="section-wrap experience-timeline" aria-label={labels.work}>
+  {entries.map((entry) => {
+    const [periodStart, periodEnd] = entry.period.split(' – ');
+    return <li class="timeline-entry" id={entry.slug}>
+      <div class="timeline-date">
+        <time datetime={entry.startDate}>{periodStart}</time>
+        {periodEnd && <> – {entry.endDate ? <time datetime={entry.endDate}>{periodEnd}</time> : periodEnd}</>}
+        {entry.location && <span class="timeline-location">{entry.location}</span>}
+      </div>
+      <article aria-labelledby={`${entry.slug}-title`}>
+        <h2 id={`${entry.slug}-title`}>{entry.company}</h2>
+        <p class="company">{entry.role}</p>
+        <p class="experience-scope">{entry.scope}</p>
+        <h3 class="experience-subheading">{labels.contributions}</h3>
+        <ul class="experience-contributions">
+          {entry.contributions.map((contribution) => <li>{contribution}</li>)}
+        </ul>
+        {entry.impact && <div class="achievement-box"><span class="eyebrow">{labels.impact}</span><p>{entry.impact}</p></div>}
+        <p class="experience-technologies"><span>{labels.technologies}: </span>{entry.technologies}</p>
+      </article>
+    </li>;
+  })}
+</ol>
