@@ -1,8 +1,9 @@
 ---
 import SiteLayout from '../../../layouts/SiteLayout.astro'; import TechnicalExpertise from '../../../components/TechnicalExpertise.astro'; import { copy } from '../../../content'; const t = copy.pt;
 ---
-<SiteLayout locale="pt" title="Sobre" description="Conheça Thiago Colman, Engenheiro de Software Full Stack com mais de 7 anos de experiência profissional em engenharia de software, experiência sólida com React e TypeScript, backend, fluxos com IA e responsabilidade técnica.">
+<SiteLayout locale="pt" title="Sobre Thiago Colman | Engenheiro de Software Full Stack" description="Conheça a trajetória Full Stack de Thiago Colman, sua abordagem de engenharia, responsabilidade técnica, colaboração e uso de IA no desenvolvimento." profilePage>
   <section class="page-intro section-wrap"><p class="eyebrow">SOBRE / 01</p><h1>{t.aboutIntro}</h1><p class="page-lede">{t.aboutBody}</p></section>
   <section class="section-wrap prose-grid"><p class="eyebrow">01 — ABORDAGEM</p><div><h2>{t.philosophyTitle}</h2><p>{t.philosophyBody}</p><h2>{t.interestsTitle}</h2><p>{t.interests}</p></div></section>
   <section class="section-wrap about-expertise"><p class="eyebrow">02 — {t.expertiseEyebrow}</p><h2>{t.technicalRangeTitle}</h2><TechnicalExpertise locale="pt" /></section>
+  <nav class="section-wrap seo-related-links" aria-label="Páginas relacionadas"><a class="text-link" href="/pt/experience/">Conheça minha experiência profissional <span aria-hidden="true">↗</span></a><a class="text-link" href="/pt/projects/">Veja projetos selecionados <span aria-hidden="true">↗</span></a><a class="text-link" href="/pt/playground/">Explore o laboratório de arquitetura <span aria-hidden="true">↗</span></a></nav>
 </SiteLayout>

@@ -8,20 +8,26 @@ const { locale } = Astro.props as { locale: Locale };
 const articles = (await getCollection('journal', (entry) => entry.data.locale === locale && isPublicArticle(entry.data)))
   .sort((a, b) => b.data.publishedAt!.getTime() - a.data.publishedAt!.getTime());
 const t = locale === 'en'
-  ? { title: 'Engineering Journal', description: 'Notes on software architecture, backend engineering, and building useful software.', eyebrow: 'JOURNAL / 05', heading: 'Engineering journal.', intro: 'Technical writing on architecture, backend systems, and the decisions behind useful software.', empty: 'No articles are published yet. A draft is in preparation and will appear here after review.', read: 'min read', back: 'Journal', elsewhere: 'Also writing elsewhere', elsewhereDescription: 'Explore more articles, technical insights and ideas on my personal blog.', englishBlog: 'English Blog', portugueseBlog: 'Blog em Português', external: 'External website; opens in a new tab' }
-  : { title: 'Diário de Engenharia', description: 'Textos sobre arquitetura de software, engenharia backend e criação de software útil.', eyebrow: 'DIÁRIO / 05', heading: 'Diário de engenharia.', intro: 'Textos técnicos sobre arquitetura, sistemas backend e decisões por trás de software útil.', empty: 'Ainda não há artigos publicados. Um rascunho está em preparação e aparecerá aqui após revisão.', read: 'min de leitura', back: 'Diário', elsewhere: 'Também escrevo no meu blog', elsewhereDescription: 'Explore outros artigos, reflexões técnicas e ideias no meu blog pessoal.', englishBlog: 'Blog em Inglês', portugueseBlog: 'Blog em Português', external: 'Site externo; abre em uma nova aba' };
+  ? { title: 'Engineering Journal', description: 'Architecture notes and curated articles on frontend performance and thoughtful AI use by Full Stack Engineer Thiago Colman.', eyebrow: 'JOURNAL / 05', heading: 'Engineering journal.', intro: 'Technical writing on architecture, backend systems, and the decisions behind useful software.', read: 'min read', back: 'Journal', elsewhere: 'Also writing elsewhere', elsewhereDescription: 'Explore more articles, technical insights and ideas on my personal blog.', englishBlog: 'English Blog', portugueseBlog: 'Blog em Português', external: 'External website; opens in a new tab', source: 'Personal blog', readOnBlog: 'Read on Thiago’s blog', articles: [
+    { title: 'High Performance in Front-end: My Experience Building with Astro and React', description: 'A practical look at building a fast front-end with Astro and React.', href: 'https://thiagocolman.com/posts/high-performance-frontend-astro-react/' },
+    { title: 'Are You Using AI — Or Is It Using You?', description: 'A reflection on keeping human judgment and intentional thinking in the loop when using AI tools.', href: 'https://thiagocolman.com/posts/are-you-using-ai/' },
+  ] }
+  : { title: 'Diário de Engenharia', description: 'Anotações de arquitetura e artigos selecionados sobre performance frontend e uso consciente de IA por Thiago Colman.', eyebrow: 'DIÁRIO / 05', heading: 'Diário de engenharia.', intro: 'Textos técnicos sobre arquitetura, sistemas backend e decisões por trás de software útil.', read: 'min de leitura', back: 'Diário', elsewhere: 'Também escrevo no meu blog', elsewhereDescription: 'Explore outros artigos, reflexões técnicas e ideias no meu blog pessoal.', englishBlog: 'Blog em Inglês', portugueseBlog: 'Blog em Português', external: 'Site externo; abre em uma nova aba', source: 'Blog pessoal', readOnBlog: 'Leia no blog de Thiago', articles: [
+    { title: 'Alta Performance no Front-end: Minha experiência construindo com Astro e React', description: 'Uma análise prática de como construir um front-end rápido com Astro e React.', href: 'https://thiagocolman.com/pt/posts/alta-performance-frontend-astro-react/' },
+    { title: 'Você Está Usando a IA — Ou Ela Está Usando Você?', description: 'Uma reflexão sobre preservar o pensamento crítico e a intenção humana ao usar ferramentas de IA.', href: 'https://thiagocolman.com/pt/posts/voce-esta-usando-ia/' },
+  ] };
 ---
 <SiteLayout locale={locale} title={t.title} description={t.description}>
   <section class="page-intro section-wrap editorial-intro">
     <p class="eyebrow">{t.eyebrow}</p><h1>{t.heading}</h1><p class="page-lede">{t.intro}</p>
   </section>
-  <section class="journal-list section-wrap" aria-label={t.title}>
+  <section class:list={['journal-list section-wrap', { 'has-articles': articles.length > 0 }]} aria-label={t.title}>
     {articles.length ? <ol>{articles.map((article) => <li class="journal-card">
       <div class="journal-card-meta"><span>{article.data.category}</span><time datetime={article.data.publishedAt!.toISOString()}>{formatPublicationDate(article.data.publishedAt!, locale)}</time><span>{estimateReadingMinutes(article.body)} {t.read}</span></div>
       <h2><a href={`${locale === 'pt' ? '/pt' : ''}/journal/${article.data.routeSlug}/`}>{article.data.title}</a></h2>
       <p>{article.data.description}</p>
       <ul class="tag-list" aria-label={locale === 'en' ? 'Tags' : 'Etiquetas'}>{article.data.tags.map((tag) => <li>{tag}</li>)}</ul>
-    </li>)}</ol> : <div class="journal-empty"><p class="eyebrow">{locale === 'en' ? 'COMING AFTER REVIEW' : 'APÓS REVISÃO'}</p><p>{t.empty}</p></div>}
+    </li>)}</ol> : null}
   </section>
   <section class="journal-elsewhere section-wrap" aria-labelledby="journal-elsewhere-heading">
     <div class="journal-elsewhere-copy">
@@ -29,9 +35,19 @@ const t = locale === 'en'
       <h2 id="journal-elsewhere-heading">{t.elsewhere}</h2>
       <p>{t.elsewhereDescription}</p>
     </div>
-    <ul class="journal-blog-links">
-      <li><a href="https://thiagocolman.com" target="_blank" rel="noopener noreferrer" aria-label={`${t.englishBlog} — thiagocolman.com (${t.external})`}><span>{t.englishBlog}</span><span class="journal-blog-domain">thiagocolman.com</span><span class="journal-external-icon" aria-hidden="true">↗</span></a></li>
-      <li><a href="https://thiagocolman.com.br" target="_blank" rel="noopener noreferrer" aria-label={`${t.portugueseBlog} — thiagocolman.com.br (${t.external})`}><span>{t.portugueseBlog}</span><span class="journal-blog-domain">thiagocolman.com.br</span><span class="journal-external-icon" aria-hidden="true">↗</span></a></li>
-    </ul>
+    <div class="journal-elsewhere-links">
+      <div class="journal-curated" aria-label={locale === 'en' ? 'Selected articles from the personal blog' : 'Artigos selecionados do blog pessoal'}>
+        {t.articles.map((article) => <article class="journal-curated-card">
+          <p class="eyebrow">{t.source}</p>
+          <h3><a href={article.href} target="_blank" rel="noopener noreferrer" aria-label={`${article.title} (${t.external})`}>{article.title}<span aria-hidden="true"> ↗</span></a></h3>
+          <p>{article.description}</p>
+          <a class="journal-read-link" href={article.href} target="_blank" rel="noopener noreferrer" aria-label={`${t.readOnBlog}: ${article.title} (${t.external})`}>{t.readOnBlog} <span aria-hidden="true">↗</span></a>
+        </article>)}
+      </div>
+      <ul class="journal-blog-links">
+        <li><a href="https://thiagocolman.com" target="_blank" rel="noopener noreferrer" aria-label={`${t.englishBlog} — thiagocolman.com (${t.external})`}><span>{t.englishBlog}</span><span class="journal-blog-domain">thiagocolman.com</span><span class="journal-external-icon" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://thiagocolman.com.br" target="_blank" rel="noopener noreferrer" aria-label={`${t.portugueseBlog} — thiagocolman.com.br (${t.external})`}><span>{t.portugueseBlog}</span><span class="journal-blog-domain">thiagocolman.com.br</span><span class="journal-external-icon" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
   </section>
 </SiteLayout>

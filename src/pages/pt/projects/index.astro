@@ -1,8 +1,9 @@
 ---
 import SiteLayout from '../../../layouts/SiteLayout.astro'; import ProjectCard from '../../../components/ProjectCard.astro'; import { copy, secondaryProjects } from '../../../content'; const t = copy.pt;
 ---
-<SiteLayout locale="pt" title="Projetos" description="Projetos selecionados de Thiago Colman, Engenheiro de Software Full Stack, incluindo Escala e Lab DS, além de um catálogo de repositórios baseado no código.">
+<SiteLayout locale="pt" title="Projetos de Software Selecionados | Thiago Colman" description="Explore projetos selecionados de Thiago Colman, com desenvolvimento iOS, design systems em React e TypeScript e engenharia backend.">
   <section class="page-intro section-wrap"><p class="eyebrow">PROJETOS / 03</p><h1>Projetos<br /><em>em destaque.</em></h1><p class="page-lede">{t.projectsIntro}</p></section>
-  <section class="section-wrap projects-list"><ProjectCard locale="pt" /></section>
+  <section class="section-wrap projects-list" aria-labelledby="featured-projects"><h2 id="featured-projects" class="visually-hidden">Projetos de software selecionados</h2><ProjectCard locale="pt" /></section>
   <section class="section-wrap repository-catalog"><div><p class="eyebrow">CATÁLOGO DE REPOSITÓRIOS</p><h2>{t.catalogTitle}</h2><p>{t.catalogNote}</p></div><ProjectCard locale="pt" items={secondaryProjects} compact /></section>
+  <nav class="section-wrap seo-related-links" aria-label="Páginas relacionadas"><a class="text-link" href="/pt/experience/">Conheça minha experiência profissional <span aria-hidden="true">↗</span></a><a class="text-link" href="/pt/about/">Minha abordagem de engenharia <span aria-hidden="true">↗</span></a><a class="text-link" href="/pt/playground/">Explore cenários de arquitetura <span aria-hidden="true">↗</span></a></nav>
 </SiteLayout>

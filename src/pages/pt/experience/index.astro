@@ -5,8 +5,9 @@ import ExperienceTimeline from '../../../components/ExperienceTimeline.astro';
 import { copy } from '../../../content';
 const t = copy.pt;
 ---
-<SiteLayout locale="pt" title="Experiência" description="Conheça cinco experiências em fintech, pagamentos digitais, automação de documentos e analytics financeiro ao longo de mais de 7 anos de experiência profissional em engenharia de software de Thiago Colman.">
+<SiteLayout locale="pt" title="Experiência em Engenharia Full Stack | Thiago Colman" description="Conheça mais de 7 anos de atuação em cinco empresas de fintech, pagamentos, automação de documentos e analytics, com experiência frontend e backend.">
   <section class="page-intro section-wrap"><p class="eyebrow">EXPERIÊNCIA / 02</p><h1>{t.experienceTitle}<br /><em>com foco em impacto.</em></h1><p class="page-lede">{t.experienceIntro}</p></section>
   <ExperienceTimeline locale="pt" />
   <section class="section-wrap experience-expertise"><p class="eyebrow">01 — {t.engineeringScope}</p><h2>{t.technicalRangeTitle}</h2><TechnicalExpertise locale="pt" /></section>
+  <nav class="section-wrap seo-related-links" aria-label="Páginas relacionadas"><a class="text-link" href="/pt/about/">Minha abordagem de engenharia <span aria-hidden="true">↗</span></a><a class="text-link" href="/pt/projects/">Veja projetos selecionados <span aria-hidden="true">↗</span></a><a class="text-link" href="/pt/playground/">Explore cenários de arquitetura <span aria-hidden="true">↗</span></a></nav>
 </SiteLayout>

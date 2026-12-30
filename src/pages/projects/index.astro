@@ -1,8 +1,9 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro'; import ProjectCard from '../../components/ProjectCard.astro'; import { copy, secondaryProjects } from '../../content'; const t = copy.en;
 ---
-<SiteLayout locale="en" title="Projects" description="Selected software projects by Full Stack Software Engineer Thiago Colman, including Escala and Lab DS, plus a source-based repository catalog.">
+<SiteLayout locale="en" title="Selected Software Projects | Thiago Colman" description="Explore selected projects by Thiago Colman, spanning iOS development, React and TypeScript design systems, and backend engineering.">
   <section class="page-intro section-wrap"><p class="eyebrow">PROJECTS / 03</p><h1>Selected<br /><em>projects.</em></h1><p class="page-lede">{t.projectsIntro}</p></section>
-  <section class="section-wrap projects-list"><ProjectCard locale="en" /></section>
+  <section class="section-wrap projects-list" aria-labelledby="featured-projects"><h2 id="featured-projects" class="visually-hidden">Featured software projects</h2><ProjectCard locale="en" /></section>
   <section class="section-wrap repository-catalog"><div><p class="eyebrow">REPOSITORY CATALOG</p><h2>{t.catalogTitle}</h2><p>{t.catalogNote}</p></div><ProjectCard locale="en" items={secondaryProjects} compact /></section>
+  <nav class="section-wrap seo-related-links" aria-label="Related portfolio pages"><a class="text-link" href="/experience/">Explore professional experience <span aria-hidden="true">↗</span></a><a class="text-link" href="/about/">About my engineering approach <span aria-hidden="true">↗</span></a><a class="text-link" href="/playground/">Explore architecture scenarios <span aria-hidden="true">↗</span></a></nav>
 </SiteLayout>

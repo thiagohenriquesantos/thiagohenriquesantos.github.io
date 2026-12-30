@@ -1,0 +1,20 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+<SiteLayout
+  locale="en"
+  title="Page not found | Thiago Colman"
+  description="This portfolio page could not be found. Return to Thiago Colman’s engineering portfolio."
+  noindex
+  alternatesEnabled={false}
+>
+  <section class="page-intro section-wrap editorial-intro">
+    <p class="eyebrow">404 / NOT FOUND</p>
+    <h1>Page not<br /><em>found.</em></h1>
+    <p class="page-lede">The page may have moved or no longer exists. Explore the portfolio or switch to Portuguese.</p>
+    <nav class="seo-related-links" aria-label="Recovery links">
+      <a class="text-link" href="/">Return to the English homepage <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="/pt/">Ir para a página inicial em português <span aria-hidden="true">↗</span></a>
+    </nav>
+  </section>
+</SiteLayout>

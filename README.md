@@ -47,6 +47,21 @@ The canonical site origin is `https://portfolio.thiagocolman.com` with the root 
 
 To enable Pages in GitHub, open **Settings → Pages** and choose **GitHub Actions** as the build and deployment source. The workflow publishes the static artifact and does not create a `CNAME` file; DNS and custom-domain binding are managed separately from this repository workflow.
 
+## Search visibility and Search Console
+
+Localized pages provide self-canonical URLs, reciprocal `en`/`pt-BR` alternates, page-specific metadata, and structured data. The sitemap at `https://portfolio.thiagocolman.com/sitemap.xml` lists canonical portfolio routes and published Journal articles; draft articles are excluded. The 404 page is marked `noindex,follow`. Social preview images live in `public/images/` as 1200 × 630 PNG files.
+
+To verify Search Console without adding a verification token to the repository:
+
+1. In Google Search Console, choose **Add property → Domain** and enter `thiagocolman.com` (without a scheme or subdomain).
+2. Copy the TXT value Google provides. In Cloudflare, select the `thiagocolman.com` zone and add a DNS **TXT** record at the root (`@`) with that value. Keep the existing records unchanged.
+3. Return to Search Console and select **Verify** after DNS propagation.
+4. Open the verified property’s **Sitemaps** report and submit `https://portfolio.thiagocolman.com/sitemap.xml`.
+5. Use **URL inspection** for the English and Portuguese homepages and important routes. If a canonical page is not indexed, review Google’s reported canonical and indexing reason before requesting indexing.
+6. Monitor **Page indexing** and **Performance → Search results** for indexing changes, impressions, clicks, queries, and country/device trends.
+
+Cloudflare Web Analytics is an optional privacy-oriented alternative to advertising analytics: it can provide aggregate traffic insights with no cookie-based user profiling, but still adds a third-party analytics request and does not improve rankings. No analytics script is enabled in the portfolio; obtain approval before adding one.
+
 ## Profile details to confirm
 
 The public résumé intentionally omits unverified information. To make it more complete, confirm prior employers and roles with dates, XP Inc. employment dates and any additional responsibilities and achievements you want published, plus education and certifications (including institutions and completion dates). No public professional email is configured in the portfolio.

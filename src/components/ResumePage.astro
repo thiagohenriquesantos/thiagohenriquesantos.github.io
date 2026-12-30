@@ -7,7 +7,7 @@ const t = resumeCopy[locale];
 const resumeExperience = experienceEntries[locale];
 const credentials = educationAndLanguages[locale];
 ---
-<SiteLayout locale={locale} title={t.title} description={t.description}>
+<SiteLayout locale={locale} title={locale === 'en' ? 'Full Stack Software Engineer Resume | Thiago Colman' : 'Currículo de Engenharia de Software Full Stack | Thiago Colman'} description={locale === 'en' ? 'Review Thiago Colman’s professional experience, technical skills, education, and verified certifications in Full Stack software engineering.' : 'Conheça a experiência profissional, as competências técnicas, a formação e as certificações verificadas de Thiago Colman.'}>
   <article class="resume-page section-wrap">
     <header class="resume-header">
       <div><p class="eyebrow">{t.eyebrow}</p><h1>{t.name}</h1><p class="resume-role">{t.role}</p></div>
@@ -47,7 +47,7 @@ const credentials = educationAndLanguages[locale];
         })}
       </ul>
     </section>
-    <section class="resume-section"><h2>{t.education}</h2><ul class="resume-credentials">
+    <section class="resume-section"><div><h2>{t.education}</h2><p class="resume-section-description">{t.educationDescription}</p></div><ul class="resume-credentials">
       {credentials.education.map((item) => <li><strong>{item.institution}</strong><span>{item.qualification} · {item.year}</span></li>)}
     </ul></section>
     <section class="resume-section"><h2>{t.languages}</h2><ul class="resume-languages">

@@ -3,16 +3,109 @@ import Header from '../components/Header.astro';
 import '../styles/global.css';
 import type { Locale } from '../content';
 import { copy } from '../content';
-const { locale, title, description, type = 'website', publishedAt, image } = Astro.props as { locale: Locale; title: string; description: string; type?: 'website' | 'article'; publishedAt?: Date; image?: string };
+const { locale, title, description, type = 'website', publishedAt, image, profilePage = false, noindex = false, alternatesEnabled = true, alternateUrls } = Astro.props as {
+  locale: Locale;
+  title: string;
+  description: string;
+  type?: 'website' | 'article';
+  publishedAt?: Date;
+  image?: string;
+  profilePage?: boolean;
+  noindex?: boolean;
+  alternatesEnabled?: boolean;
+  alternateUrls?: Partial<Record<Locale, string>>;
+};
 const t = copy[locale];
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const alternatePath = locale === 'en' ? `/pt${Astro.url.pathname === '/' ? '/' : Astro.url.pathname}` : Astro.url.pathname.replace(/^\/pt/, '') || '/';
-const englishUrl = new URL(locale === 'en' ? Astro.url.pathname : alternatePath, Astro.site);
-const portugueseUrl = new URL(locale === 'pt' ? Astro.url.pathname : alternatePath, Astro.site);
-const socialImage = image ? new URL(image, Astro.site) : undefined;
-const structuredData = type === 'article'
-  ? { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, inLanguage: locale === 'pt' ? 'pt-BR' : 'en', mainEntityOfPage: canonical.toString(), datePublished: publishedAt?.toISOString(), author: { '@type': 'Person', name: 'Thiago Colman', url: Astro.site?.toString() } }
-  : { '@context': 'https://schema.org', '@type': 'Person', name: 'Thiago Colman', description, url: Astro.site?.toString(), jobTitle: locale === 'pt' ? 'Engenheiro de Software Full Stack' : 'Full Stack Software Engineer', sameAs: ['https://github.com/thiagohenriquesantos', 'https://www.linkedin.com/in/thiagocolman/'] };
+const defaultEnglishUrl = new URL(locale === 'en' ? Astro.url.pathname : alternatePath, Astro.site);
+const defaultPortugueseUrl = new URL(locale === 'pt' ? Astro.url.pathname : alternatePath, Astro.site);
+const englishUrl = alternateUrls ? alternateUrls.en : defaultEnglishUrl.toString();
+const portugueseUrl = alternateUrls ? alternateUrls.pt : defaultPortugueseUrl.toString();
+const defaultUrl = englishUrl ?? portugueseUrl;
+const pageTitle = Astro.url.pathname === '/' || Astro.url.pathname === '/pt/'
+  ? title
+  : title.includes('Thiago Colman') ? title : `${title} | Thiago Colman`;
+const socialImage = new URL(image ?? (locale === 'pt' ? '/images/og-default-pt.png' : '/images/og-default-en.png'), Astro.site);
+const socialImageAlt = locale === 'pt' ? 'Thiago Colman — Engenheiro de Software Full Stack' : 'Thiago Colman — Full Stack Software Engineer';
+const websiteId = new URL('/#website', Astro.site).toString();
+const personId = new URL('/about/#person', Astro.site).toString();
+const webpageId = `${canonical}#webpage`;
+const routePath = Astro.url.pathname.replace(/^\/pt/, '').replace(/\/+$/, '') || '/';
+const routeLabels: Record<string, string> = locale === 'en'
+  ? { '/': 'Home', '/about': 'About', '/experience': 'Experience', '/projects': 'Projects', '/playground': 'Playground', '/journal': 'Journal', '/resume': 'Resume', '/contact': 'Contact' }
+  : { '/': 'Início', '/about': 'Sobre', '/experience': 'Experiência', '/projects': 'Projetos', '/playground': 'Laboratório', '/journal': 'Diário', '/resume': 'Currículo', '/contact': 'Contato' };
+const journalArticle = routePath.match(/^\/journal\/([^/]+)$/);
+const breadcrumbs = Astro.url.pathname === '/' || Astro.url.pathname === '/pt/' || noindex
+  ? undefined
+  : [
+    { name: locale === 'en' ? 'Home' : 'Início', item: new URL(locale === 'pt' ? '/pt/' : '/', Astro.site).toString() },
+    ...(journalArticle
+      ? [
+        { name: routeLabels['/journal'], item: new URL(locale === 'pt' ? '/pt/journal/' : '/journal/', Astro.site).toString() },
+        { name: title, item: canonical.toString() },
+      ]
+      : [{ name: routeLabels[routePath] ?? title, item: canonical.toString() }]),
+  ];
+const webPage = {
+  '@type': profilePage ? 'ProfilePage' : 'WebPage',
+  '@id': webpageId,
+  url: canonical.toString(),
+  name: pageTitle,
+  description,
+  inLanguage: locale === 'pt' ? 'pt-BR' : 'en',
+  isPartOf: { '@id': websiteId },
+  ...(breadcrumbs ? { breadcrumb: { '@id': `${webpageId}#breadcrumb` } } : {}),
+  ...(profilePage || Astro.url.pathname === '/' || Astro.url.pathname === '/pt/' ? { mainEntity: { '@id': personId } } : {}),
+};
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      url: new URL('/', Astro.site).toString(),
+      name: 'Thiago Colman — Engineering Portfolio',
+      inLanguage: ['en', 'pt-BR'],
+      publisher: { '@id': personId },
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: 'Thiago Colman',
+      url: new URL('/about/', Astro.site).toString(),
+      jobTitle: 'Full Stack Software Engineer',
+      sameAs: [
+        'https://github.com/thiagohenriquesantos',
+        'https://www.linkedin.com/in/thiagocolman/',
+        'https://thiagocolman.com/',
+        'https://thiagocolman.com/pt/',
+      ],
+      knowsAbout: ['Full Stack Software Engineering', 'React', 'TypeScript', 'Ruby on Rails', 'Sinatra', 'PHP', 'CodeIgniter', 'Python', 'Swift', 'SwiftUI', 'Fintech', 'Digital payments', 'Software architecture', 'Microfrontends', 'AI-augmented development'],
+    },
+    webPage,
+    ...(breadcrumbs ? [{
+      '@type': 'BreadcrumbList',
+      '@id': `${webpageId}#breadcrumb`,
+      itemListElement: breadcrumbs.map((crumb, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: crumb.name,
+        item: crumb.item,
+      })),
+    }] : []),
+    ...(type === 'article' && publishedAt ? [{
+      '@type': 'Article',
+      '@id': `${webpageId}#article`,
+      headline: title,
+      description,
+      inLanguage: locale === 'pt' ? 'pt-BR' : 'en',
+      datePublished: publishedAt.toISOString(),
+      mainEntityOfPage: { '@id': webpageId },
+      author: { '@id': personId },
+    }] : []),
+  ],
+};
 ---
 <!doctype html>
 <html lang={locale === 'pt' ? 'pt-BR' : 'en'}>
@@ -20,25 +113,31 @@ const structuredData = type === 'article'
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <title>{title} — Thiago Colman</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="en" href={englishUrl} />
-    <link rel="alternate" hreflang="pt-BR" href={portugueseUrl} />
-    <link rel="alternate" hreflang="x-default" href={englishUrl} />
-    <meta property="og:type" content={type} />
-    <meta property="og:title" content={`${title} — Thiago Colman`} />
+    {alternatesEnabled && englishUrl && <link rel="alternate" hreflang="en" href={englishUrl} />}
+    {alternatesEnabled && portugueseUrl && <link rel="alternate" hreflang="pt-BR" href={portugueseUrl} />}
+    {alternatesEnabled && defaultUrl && <link rel="alternate" hreflang="x-default" href={defaultUrl} />}
+    {noindex && <meta name="robots" content="noindex,follow" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content={type === 'article' ? 'article' : 'website'} />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Thiago Colman" />
     <meta property="og:locale" content={locale === 'pt' ? 'pt_BR' : 'en_US'} />
-    {socialImage && <meta property="og:image" content={socialImage} />}
-    <meta name="twitter:card" content={socialImage ? 'summary_large_image' : 'summary'} />
-    <meta name="twitter:title" content={`${title} — Thiago Colman`} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={socialImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
-    {socialImage && <meta name="twitter:image" content={socialImage} />}
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
     {type === 'article' && publishedAt && <meta property="article:published_time" content={publishedAt.toISOString()} />}
-    <script type="application/ld+json" set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')} />
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')} />}
     <meta name="theme-color" content="#f5f4ef" />
     <script is:inline>try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; document.querySelector('meta[name=theme-color]')?.setAttribute('content', t === 'dark' ? '#171a18' : '#f5f4ef'); } catch { /* Use the default theme when storage is disabled. */ }</script>
   </head>

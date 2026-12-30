@@ -145,6 +145,7 @@ export const experienceEntries: Record<ExperienceLocale, readonly ExperienceEntr
 export const educationAndLanguages = {
   en: {
     educationHeading: 'Education',
+    educationDescription: 'Academic and professional education.',
     education: [
       { institution: 'UNIVAG University', qualification: 'Engineering Degree', year: '2015' },
       { institution: 'Faculdade Afirmativo', qualification: 'Occupational Safety Engineering, Postgraduate', year: '2016' },
@@ -155,10 +156,11 @@ export const educationAndLanguages = {
   },
   pt: {
     educationHeading: 'Formação',
+    educationDescription: 'Formação acadêmica e profissional.',
     education: [
-      { institution: 'UNIVAG University', qualification: 'Engineering Degree', year: '2015' },
-      { institution: 'Faculdade Afirmativo', qualification: 'Occupational Safety Engineering, Postgraduate', year: '2016' },
-      { institution: 'Le Wagon', qualification: 'Computer Programming, 182', year: '2018' },
+      { institution: 'UNIVAG University', qualification: 'Graduação em Engenharia', year: '2015' },
+      { institution: 'Faculdade Afirmativo', qualification: 'Engenharia de Segurança do Trabalho, Pós-graduação', year: '2016' },
+      { institution: 'Le Wagon', qualification: 'Programação de Computadores, 182', year: '2018' },
     ],
     languagesHeading: 'Idiomas',
     languages: [['Português', 'Nativo'], ['Inglês', 'Avançado']],
