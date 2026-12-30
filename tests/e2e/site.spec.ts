@@ -101,6 +101,54 @@ test('bilingual experience timelines show five companies and resumes include edu
   }
 });
 
+test('bilingual resumes show verified certifications with safe certificate links', async ({ page }) => {
+  for (const [route, locale, section, verifyLabel, viewLabel] of [
+    ['/resume/', 'en', 'Certifications', 'Verify Certificate', 'View Certificate'],
+    ['/pt/resume/', 'pt', 'Certificações', 'Verificar certificado', 'Ver certificado'],
+  ] as const) {
+    await page.goto(route);
+    const certifications = page.locator('.resume-section').filter({ has: page.getByRole('heading', { name: section }) });
+    await expect(certifications.locator('.resume-certification')).toHaveCount(2);
+    await expect(certifications).toContainText('AI Fluency: Framework & Foundations');
+    await expect(certifications).toContainText('Anthropic Education');
+    await expect(certifications).toContainText(locale === 'en' ? 'March 20, 2026' : '20 de março de 2026');
+    await expect(certifications).toContainText('CS50x: Introduction to Computer Science');
+    await expect(certifications).toContainText('Harvard University');
+    await expect(certifications).toContainText('2026');
+    const verifyLink = certifications.getByRole('link', { name: new RegExp(verifyLabel) });
+    await expect(verifyLink).toHaveAttribute('href', 'https://verify.skilljar.com/c/n5ewb5ossfym');
+    await expect(verifyLink).toHaveAttribute('target', '_blank');
+    await expect(verifyLink).toHaveAttribute('rel', 'noopener noreferrer');
+    const viewLink = certifications.getByRole('link', { name: new RegExp(viewLabel) });
+    await expect(viewLink).toHaveAttribute('href', 'https://certificates.cs50.io/63d275e2-a234-4682-972d-01f3c8f918d8.pdf');
+    await expect(viewLink).toHaveAttribute('rel', 'noopener noreferrer');
+    await expect(page.getByRole('heading', { name: locale === 'en' ? 'Education' : 'Formação' })).toBeVisible();
+    await expect(page.locator('.resume-credentials')).toContainText('UNIVAG University');
+    await expect(page.locator('.resume-credentials')).toContainText('Computer Programming, 182');
+  }
+});
+
+test('bilingual journal pages link to both external blogs and the localized footer blog', async ({ page }) => {
+  for (const [route, heading, description, englishLabel, portugueseLabel, footerLabel] of [
+    ['/journal/', 'Also writing elsewhere', 'Explore more articles, technical insights and ideas on my personal blog.', 'English Blog', 'Blog em Português', 'Personal blog'],
+    ['/pt/journal/', 'Também escrevo no meu blog', 'Explore outros artigos, reflexões técnicas e ideias no meu blog pessoal.', 'Blog em Inglês', 'Blog em Português', 'Blog pessoal'],
+  ] as const) {
+    await page.goto(route);
+    await expect(page.getByRole('heading', { name: heading })).toBeVisible();
+    await expect(page.getByText(description)).toBeVisible();
+    for (const [label, url] of [[englishLabel, 'https://thiagocolman.com'], [portugueseLabel, 'https://thiagocolman.com.br']] as const) {
+      const link = page.getByRole('link', { name: new RegExp(label) });
+      await expect(link).toHaveAttribute('href', url);
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+      await expect(link).toHaveAttribute('aria-label', /external website|site externo/i);
+    }
+    const footerLink = page.locator('.site-footer').getByRole('link', { name: new RegExp(footerLabel) });
+    await expect(footerLink).toHaveAttribute('href', route.startsWith('/pt') ? 'https://thiagocolman.com.br' : 'https://thiagocolman.com');
+    await expect(footerLink).toHaveAttribute('rel', 'noopener noreferrer');
+  }
+});
+
 test('journal drafts stay out of listings and article routes', async ({ page, request }) => {
   await page.goto('/journal/');
   await expect(page.getByText('Monolith vs. Modular Monolith vs. Microservices: Understanding the Trade-offs')).toHaveCount(0);

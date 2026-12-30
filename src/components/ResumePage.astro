@@ -1,6 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { resumeCopy, type ResumeLocale, educationAndLanguages } from '../data/resume';
+import { resumeCopy, resumeCertifications, type ResumeLocale, educationAndLanguages } from '../data/resume';
 import { experienceEntries } from '../data/experience';
 const { locale } = Astro.props as { locale: ResumeLocale };
 const t = resumeCopy[locale];
@@ -25,6 +25,27 @@ const credentials = educationAndLanguages[locale];
         </li>;
         })}
       </ol>
+    </section>
+    <section class="resume-section">
+      <div><h2>{t.certifications}</h2><p class="resume-section-description">{t.certificationsDescription}</p></div>
+      <ul class="resume-certifications">
+        {resumeCertifications.map((credential) => {
+          const actionLabel = credential.action === 'verify' ? t.verifyCertificate : t.viewCertificate;
+          return <li class="resume-certification">
+            <div class="resume-certification-details">
+              <h3>{credential.title}</h3>
+              <p>{credential.description[locale]}</p>
+              <div class="resume-certification-meta">
+                <span>{credential.organization}</span>
+                <span>{t.completed} <time datetime={credential.completedOn}>{credential.completedOn.length === 4 ? credential.completedOn : new Intl.DateTimeFormat(locale === 'pt' ? 'pt-BR' : 'en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(credential.completedOn))}</time></span>
+              </div>
+            </div>
+            <a href={credential.href} target="_blank" rel="noopener noreferrer" aria-label={`${actionLabel} — ${credential.title} (${t.externalLink})`}>
+              {actionLabel}<span aria-hidden="true"> ↗</span>
+            </a>
+          </li>;
+        })}
+      </ul>
     </section>
     <section class="resume-section"><h2>{t.education}</h2><ul class="resume-credentials">
       {credentials.education.map((item) => <li><strong>{item.institution}</strong><span>{item.qualification} · {item.year}</span></li>)}

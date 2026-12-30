@@ -8,8 +8,8 @@ const { locale } = Astro.props as { locale: Locale };
 const articles = (await getCollection('journal', (entry) => entry.data.locale === locale && isPublicArticle(entry.data)))
   .sort((a, b) => b.data.publishedAt!.getTime() - a.data.publishedAt!.getTime());
 const t = locale === 'en'
-  ? { title: 'Engineering Journal', description: 'Notes on software architecture, backend engineering, and building useful software.', eyebrow: 'JOURNAL / 05', heading: 'Engineering journal.', intro: 'Technical writing on architecture, backend systems, and the decisions behind useful software.', empty: 'No articles are published yet. A draft is in preparation and will appear here after review.', read: 'min read', back: 'Journal' }
-  : { title: 'Diário de Engenharia', description: 'Textos sobre arquitetura de software, engenharia backend e criação de software útil.', eyebrow: 'DIÁRIO / 05', heading: 'Diário de engenharia.', intro: 'Textos técnicos sobre arquitetura, sistemas backend e decisões por trás de software útil.', empty: 'Ainda não há artigos publicados. Um rascunho está em preparação e aparecerá aqui após revisão.', read: 'min de leitura', back: 'Diário' };
+  ? { title: 'Engineering Journal', description: 'Notes on software architecture, backend engineering, and building useful software.', eyebrow: 'JOURNAL / 05', heading: 'Engineering journal.', intro: 'Technical writing on architecture, backend systems, and the decisions behind useful software.', empty: 'No articles are published yet. A draft is in preparation and will appear here after review.', read: 'min read', back: 'Journal', elsewhere: 'Also writing elsewhere', elsewhereDescription: 'Explore more articles, technical insights and ideas on my personal blog.', englishBlog: 'English Blog', portugueseBlog: 'Blog em Português', external: 'External website; opens in a new tab' }
+  : { title: 'Diário de Engenharia', description: 'Textos sobre arquitetura de software, engenharia backend e criação de software útil.', eyebrow: 'DIÁRIO / 05', heading: 'Diário de engenharia.', intro: 'Textos técnicos sobre arquitetura, sistemas backend e decisões por trás de software útil.', empty: 'Ainda não há artigos publicados. Um rascunho está em preparação e aparecerá aqui após revisão.', read: 'min de leitura', back: 'Diário', elsewhere: 'Também escrevo no meu blog', elsewhereDescription: 'Explore outros artigos, reflexões técnicas e ideias no meu blog pessoal.', englishBlog: 'Blog em Inglês', portugueseBlog: 'Blog em Português', external: 'Site externo; abre em uma nova aba' };
 ---
 <SiteLayout locale={locale} title={t.title} description={t.description}>
   <section class="page-intro section-wrap editorial-intro">
@@ -22,5 +22,16 @@ const t = locale === 'en'
       <p>{article.data.description}</p>
       <ul class="tag-list" aria-label={locale === 'en' ? 'Tags' : 'Etiquetas'}>{article.data.tags.map((tag) => <li>{tag}</li>)}</ul>
     </li>)}</ol> : <div class="journal-empty"><p class="eyebrow">{locale === 'en' ? 'COMING AFTER REVIEW' : 'APÓS REVISÃO'}</p><p>{t.empty}</p></div>}
+  </section>
+  <section class="journal-elsewhere section-wrap" aria-labelledby="journal-elsewhere-heading">
+    <div class="journal-elsewhere-copy">
+      <p class="eyebrow">{locale === 'en' ? 'ELSEWHERE' : 'EM OUTRO LUGAR'}</p>
+      <h2 id="journal-elsewhere-heading">{t.elsewhere}</h2>
+      <p>{t.elsewhereDescription}</p>
+    </div>
+    <ul class="journal-blog-links">
+      <li><a href="https://thiagocolman.com" target="_blank" rel="noopener noreferrer" aria-label={`${t.englishBlog} — thiagocolman.com (${t.external})`}><span>{t.englishBlog}</span><span class="journal-blog-domain">thiagocolman.com</span><span class="journal-external-icon" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://thiagocolman.com.br" target="_blank" rel="noopener noreferrer" aria-label={`${t.portugueseBlog} — thiagocolman.com.br (${t.external})`}><span>{t.portugueseBlog}</span><span class="journal-blog-domain">thiagocolman.com.br</span><span class="journal-external-icon" aria-hidden="true">↗</span></a></li>
+    </ul>
   </section>
 </SiteLayout>

@@ -51,6 +51,9 @@ const structuredData = type === 'article'
         <span>© {new Date().getFullYear()} Thiago Colman</span>
         <span>{t.footer}</span>
         <a href="https://github.com/thiagohenriquesantos" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href={locale === 'pt' ? 'https://thiagocolman.com.br' : 'https://thiagocolman.com'} target="_blank" rel="noopener noreferrer" aria-label={locale === 'pt' ? 'Blog pessoal — thiagocolman.com.br (abre em uma nova aba; site externo)' : 'Personal blog — thiagocolman.com (opens in a new tab; external website)'}>
+          {locale === 'pt' ? 'Blog pessoal' : 'Personal blog'} <span aria-hidden="true">↗</span>
+        </a>
       </footer>
     </div>
   </body>
