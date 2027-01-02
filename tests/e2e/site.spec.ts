@@ -268,6 +268,25 @@ test('journal drafts stay out of listings and article routes', async ({ page, re
   expect(response.status()).toBe(404);
 });
 
+test('bilingual project catalogs include curated featured and additional repositories', async ({ page }) => {
+  for (const [route, catalogHeading, demoLabel] of [
+    ['/projects/', 'Additional projects', 'Demo'],
+    ['/pt/projects/', 'Projetos adicionais', 'Demonstração'],
+  ] as const) {
+    await page.goto(route);
+    await expect(page.getByRole('heading', { name: 'Escala' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Lab DS' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: catalogHeading })).toBeVisible();
+    await expect(page.locator('.repository-catalog .project-card')).toHaveCount(9);
+    for (const name of ['Amigo Secreto', 'Spotcode', 'API Tinder', 'Tinder Client', 'OneBitFood', 'OneBitFood API', 'ThBlog', 'ThiagoBot', 'Calendar React Rails']) {
+      await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
+    }
+    const thBlog = page.locator('.repository-catalog .project-card').filter({ has: page.getByRole('heading', { name: 'ThBlog' }) });
+    await expect(thBlog.getByRole('link', { name: demoLabel })).toHaveAttribute('href', 'https://thblog-seven.vercel.app');
+    await expect(thBlog.getByRole('link', { name: /Repository: ThBlog|Repositório: ThBlog/ })).toHaveAttribute('href', 'https://github.com/thiagohenriquesantos/thblog');
+  }
+});
+
 test('external links use HTTPS and safe new-tab relations', async ({ page }) => {
   for (const route of routes) {
     await page.goto(route);

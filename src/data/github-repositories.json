@@ -14,6 +14,46 @@
       "slug": "api_tinder",
       "htmlUrl": "https://github.com/thiagohenriquesantos/api_tinder",
       "language": "Ruby"
+    },
+    {
+      "slug": "client_tinder",
+      "htmlUrl": "https://github.com/thiagohenriquesantos/client_tinder",
+      "language": "Vue"
+    },
+    {
+      "slug": "amigo_secreto",
+      "htmlUrl": "https://github.com/thiagohenriquesantos/amigo_secreto",
+      "language": "Ruby"
+    },
+    {
+      "slug": "spotcode",
+      "htmlUrl": "https://github.com/thiagohenriquesantos/spotcode",
+      "language": "Ruby"
+    },
+    {
+      "slug": "onebitfood-api",
+      "htmlUrl": "https://github.com/thiagohenriquesantos/onebitfood-api",
+      "language": "Ruby"
+    },
+    {
+      "slug": "onebitfood",
+      "htmlUrl": "https://github.com/thiagohenriquesantos/onebitfood",
+      "language": "JavaScript"
+    },
+    {
+      "slug": "calendar-using-rails-and-react",
+      "htmlUrl": "https://github.com/thiagohenriquesantos/calendar-using-rails-and-react",
+      "language": "Ruby"
+    },
+    {
+      "slug": "thblog",
+      "htmlUrl": "https://github.com/thiagohenriquesantos/thblog",
+      "language": "JavaScript"
+    },
+    {
+      "slug": "bot",
+      "htmlUrl": "https://github.com/thiagohenriquesantos/bot",
+      "language": "Ruby"
     }
   ]
 }
